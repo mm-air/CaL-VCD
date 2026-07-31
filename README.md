@@ -119,6 +119,8 @@ data/benchmarks/
 
 # LAYOUT ON THE ISAMBARD
 
+
+```text
 /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/
 ├── amber/ (symlinked)
 │   ├── data/
@@ -192,7 +194,7 @@ data/benchmarks/
     │   ├── coco_pope_popular.json
     │   └── coco_pope_random.json
     └── val2014 -> ../coco/val2014
-
+```
 
 AFTER THIS, IS SET UP, USE THE SECOND environment.yml
 
