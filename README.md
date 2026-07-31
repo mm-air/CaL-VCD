@@ -26,7 +26,10 @@ HOWEVER, IN A NEW ENVIROMENT, THE BENCHMARK NEEDS TO BE REINSTALLED, SO DO THE M
 
 ONCE YOU START THIS AGAIN, FIX IT SO ITS LAID OUT LIKE THIS, OR SOMETHING LIKE THIS:
 
-# Benchmark directory layout
+
+
+
+# Benchmark directory layout of WHAT I WANT IT TO BE - WHAT IT SHOULD BE BUILT LIKE WHEN I START THIS PROJECT AGAIN (or something like this anyway)
 
 All benchmark datasets should be stored outside the CaL-VCD source package under one common benchmark root:
 
@@ -114,7 +117,81 @@ data/benchmarks/
 ```
 
 
+# LAYOUT ON THE ISAMBARD
 
+/home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/
+├── amber/ (symlinked)
+│   ├── data/
+│   │   ├── query_discriminative.json
+│   │   │   -> /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data/query/query_discriminative.json
+│   │   └── query_generative.json
+│   │       -> /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data/query/query_generative.json
+│   └── images
+│       -> /home/u6lq/robert.u6lq/projects/halluc/amber/images
+│
+├── aokvqa/
+│   ├── USES_COCOS_val2017.md
+│   ├── aokvqa_v1p0_test.json
+│   ├── aokvqa_v1p0_train.json
+│   ├── aokvqa_v1p0_val.json
+│   ├── large_vocab_train.csv
+│   └── specialized_vocab_train.csv
+│
+├── chair/
+│   └── coco_val_20_seed42.json
+│
+├── coco/
+│   ├── annotations/
+│   │   ├── captions_train2014.json
+│   │   ├── captions_val2014.json
+│   │   ├── instances_train2014.json
+│   │   ├── instances_val2014.json
+│   │   ├── person_keypoints_train2014.json
+│   │   └── person_keypoints_val2014.json
+│   ├── annotations_trainval2014.zip
+│   ├── val2014/
+│   │   └── annotations -> ../annotations
+│   ├── val2017/
+│   └── val2017.zip
+│
+├── mme/
+│   ├── MME_Benchmark_release_version/
+│   │   ├── artwork/
+│   │   ├── celebrity/
+│   │   ├── code_reasoning/
+│   │   ├── color/
+│   │   ├── commonsense_reasoning/
+│   │   ├── count/
+│   │   ├── existence/
+│   │   ├── landmark/
+│   │   ├── numerical_calculation/
+│   │   ├── OCR/
+│   │   ├── position/
+│   │   ├── posters/
+│   │   ├── scene/
+│   │   └── text_translation/
+│   └── MME_Benchmark_release_version.zip
+│
+├── mmhal-bench/
+│   ├── decoded_images/
+│   └── mmhal-bench_with_image.jsonl
+│
+├── mmstar/
+│   ├── 2007_1231_CONVERTED_THEIR_HF_DATASET_TO_JSON.md
+│   ├── images/
+│   └── mmstar_val.jsonl
+│
+└── pope/
+    ├── agla/
+    │   ├── coco_pope_adversarial_agla.jsonl
+    │   ├── coco_pope_popular_agla.jsonl
+    │   ├── coco_pope_random_agla.jsonl
+    │   └── coco_pope_random_max5_agla.jsonl
+    ├── coco/
+    │   ├── coco_pope_adversarial.json
+    │   ├── coco_pope_popular.json
+    │   └── coco_pope_random.json
+    └── val2014 -> ../coco/val2014
 
 
 AFTER THIS, IS SET UP, USE THE SECOND environment.yml
