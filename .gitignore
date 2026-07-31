@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+
+outputs/
+.cache/
+.ipynb_checkpoints/
+
+.env
+*.log
+
+data/benchmarks/
+external/
+checkpoints/
+models/
+
+.DS_Store

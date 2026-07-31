@@ -1,0 +1,1 @@
+# CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation

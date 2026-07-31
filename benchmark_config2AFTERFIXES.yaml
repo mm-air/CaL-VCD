@@ -1,0 +1,118 @@
+version: 1
+
+# Relative paths are resolved relative to this YAML file.
+# Absolute paths, ~, and environment variables are also supported.
+
+prompts:
+  open: |-
+    USER: <image>
+    {question}
+    ASSISTANT:
+
+  yes_no: |-
+    USER: <image>
+    {question}
+    Answer yes or no only.
+    ASSISTANT:
+
+  mme_yes_no: |-
+    USER: <image>
+    {question}
+    ASSISTANT:
+
+  caption: |-
+    USER: <image>
+    {question}
+    ASSISTANT:
+
+  multiple_choice: |-
+    USER: <image>
+    {question}
+    Answer with the option's letter from the given choices directly, such as answer letter 'A' only.
+    ASSISTANT:
+
+  short_answer: |-
+    USER: <image>
+    {question}
+    Answer using only a short lowercase phrase. Do not include an explanation or punctuation.
+    ASSISTANT:
+
+benchmarks:
+  amber:
+    module: amber
+    default_variant: generative
+    paths:
+      root: data/benchmarks/amber
+    variants:
+      generative:
+        task: generative
+        evaluation_type: g
+        prompt_style: open
+        max_new_tokens: 128
+        visual_null_profile: open_ended
+      discriminative:
+        task: discriminative
+        evaluation_type: d
+        prompt_style: yes_no
+        max_new_tokens: 5
+        visual_null_profile: binary
+
+  pope:
+    module: pope
+    prompt_style: yes_no
+    max_new_tokens: 5
+    visual_null_profile: binary
+    splits: [random, popular, adversarial]
+    paths:
+      annotations_dir: data/benchmarks/pope/annotations
+      image_dir: data/benchmarks/coco/2014/val2014
+
+  mme:
+    module: mme
+    prompt_style: mme_yes_no
+    max_new_tokens: 5
+    visual_null_profile: binary
+    paths:
+      root: data/benchmarks/mme/MME_Benchmark_release_version
+
+  chair:
+    module: chair
+    prompt_style: caption
+    question: Describe this image in detail.
+    max_new_tokens: 128
+    visual_null_profile: open_ended
+    use_train: false
+    paths:
+      image_dir: data/benchmarks/coco/2014/val2014
+      annotation_file: data/benchmarks/chair/splits/coco_val_20_seed42.json
+      coco_annotation_dir: data/benchmarks/coco/2014/annotations
+      synonyms_file: data/benchmarks/chair/synonyms.txt
+
+  mmhal:
+    module: mmhal
+    prompt_style: open
+    max_new_tokens: 128
+    visual_null_profile: open_ended
+    paths:
+      annotation_file: data/benchmarks/mmhal/mmhal-bench_with_image.jsonl
+
+  mmstar:
+    module: mmstar
+    prompt_style: multiple_choice
+    max_new_tokens: 32
+    visual_null_profile: disabled
+    paths:
+      annotation_file: data/benchmarks/mmstar/annotations/mmstar_val.jsonl
+      image_dir: data/benchmarks/mmstar/images
+
+  aokvqa:
+    module: aokvqa
+    prompt_style: short_answer
+    max_new_tokens: 16
+    visual_null_profile: disabled
+    split: val
+    version: v1p0
+    paths:
+      annotations_dir: data/benchmarks/aokvqa/annotations
+      annotation_file: null
+      coco_root: data/benchmarks/coco/2017

@@ -1,0 +1,126 @@
+version: 1
+
+# All benchmark paths below are absolute and match the current project layout.
+
+prompts:
+  open: |-
+    USER: <image>
+    {question}
+    ASSISTANT:
+
+  yes_no: |-
+    USER: <image>
+    {question}
+    Answer yes or no only.
+    ASSISTANT:
+
+  mme_yes_no: |-
+    USER: <image>
+    {question}
+    ASSISTANT:
+
+  caption: |-
+    USER: <image>
+    {question}
+    ASSISTANT:
+
+  multiple_choice: |-
+    USER: <image>
+    {question}
+    Answer with the option's letter from the given choices directly, such as answer letter 'A' only.
+    ASSISTANT:
+
+  short_answer: |-
+    USER: <image>
+    {question}
+    Answer using only a short lowercase phrase. Do not include an explanation or punctuation.
+    ASSISTANT:
+
+benchmarks:
+  amber:
+    module: amber
+    default_variant: generative
+    paths:
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/amber/images
+      resources_dir: /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data
+    variants:
+      generative:
+        task: generative
+        evaluation_type: g
+        prompt_style: open
+        max_new_tokens: 128
+        visual_null_profile: open_ended
+        paths:
+          query_file: /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data/query/query_generative.json
+
+      discriminative:
+        task: discriminative
+        evaluation_type: d
+        prompt_style: yes_no
+        max_new_tokens: 5
+        visual_null_profile: binary
+        paths:
+          query_file: /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data/query/query_discriminative.json
+
+  pope:
+    module: pope
+    prompt_style: yes_no
+    max_new_tokens: 5
+    visual_null_profile: binary
+    splits:
+      - random
+      - popular
+      - adversarial
+    paths:
+      annotations_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/pope/coco
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/val2014
+
+  mme:
+    module: mme
+    prompt_style: mme_yes_no
+    max_new_tokens: 5
+    visual_null_profile: binary
+    paths:
+      root: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mme/MME_Benchmark_release_version
+
+  chair:
+    module: chair
+    prompt_style: caption
+    question: Describe this image in detail.
+    max_new_tokens: 128
+    visual_null_profile: open_ended
+    use_train: false
+    paths:
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/val2014
+      annotation_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/annotations/captions_val2014.json
+      coco_annotation_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/annotations
+      synonyms_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/evaluators/chair_official/data/synonyms.txt
+
+  mmhal:
+    module: mmhal
+    prompt_style: open
+    max_new_tokens: 128
+    visual_null_profile: open_ended
+    paths:
+      annotation_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mmhal-bench/mmhal-bench_with_image.jsonl
+
+  mmstar:
+    module: mmstar
+    prompt_style: multiple_choice
+    max_new_tokens: 32
+    visual_null_profile: disabled
+    paths:
+      annotation_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mmstar/mmstar_val.jsonl
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mmstar/images
+
+  aokvqa:
+    module: aokvqa
+    prompt_style: short_answer
+    max_new_tokens: 16
+    visual_null_profile: disabled
+    split: val
+    version: v1p0
+    paths:
+      annotations_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/aokvqa
+      annotation_file: null
+      coco_root: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco
