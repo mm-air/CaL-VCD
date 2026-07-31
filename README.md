@@ -1,9 +1,26 @@
 # CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation
 
-NOTE: This code has just been updated to be fragmented, it wasnt fully tested in comparison to the originals, especially to do with evaluation benchmarks, and the models, please consider this
+THIS HAS BEEN TESTED WITH THE MODELS ON THE BENCHMARKS, AND IT WORKS FINE I.E. 
+python evaluation.py \
+  --benchmark pope \
+  --config benchmark_config.yaml \
+  --adapter llava_hf \
+  --model_id llava-hf/llava-1.5-7b-hf \
+  --torch_dtype float16 \
+  --methods cal_vcd \
+  --run_name llava_cal_vcd \
+  --max_items 1 \
+  --output_dir outputs \
+  --run_eval \
+  --save_diagnostics \
+  --show_generate_output
 
-TEST EVERY POSSIBLE SCENARIO TO SEE IF WORKS, AND DO THIS FROM SCRATCH IN A NEW LOCATION I.E. NO MODELS, GET IT RUNNING CLEANLY. ALSO, GET THE BENCHMARK INSTALLATION SO THAT IT INSTALLS THE BENCHMARKS IN THE DESIGNED WAY
+**BASICALLY, IT WORKS, YOU JUST NEED TO GET THE BENCHMARK LAYOUT CORRECT, AND THE MODEL INSTALLATION CORRECT. DO THIS WHEN YOU COME BACK**
 
+
+EACH BENCHMARK HAS BEEN TESTED WITH EACH DIFFERENT MODEL, IT WORKS
+
+HOWEVER, IN A NEW ENVIROMENT, THE BENCHMARK NEEDS TO BE REINSTALLED, SO DO THE MODELS
 
 ONCE YOU START THIS AGAIN, FIX IT SO ITS LAID OUT LIKE THIS, OR SOMETHING LIKE THIS:
 
