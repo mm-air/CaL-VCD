@@ -116,6 +116,11 @@ data/benchmarks/
         └── coco_pope_adversarial.json
 ```
 
+AFTER THIS, IS SET UP, USE THE SECOND environment.yml
+
+
+ALSO, SET UP THE MODELS AGAIN
+
 
 # LAYOUT ON THE ISAMBARD
 
@@ -195,9 +200,3 @@ data/benchmarks/
     │   └── coco_pope_random.json
     └── val2014 -> ../coco/val2014
 ```
-
-AFTER THIS, IS SET UP, USE THE SECOND environment.yml
-
-
-
-ALSO, SET UP THE MODELS AGAIN
