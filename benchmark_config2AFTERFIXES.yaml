@@ -41,8 +41,11 @@ benchmarks:
   amber:
     module: amber
     default_variant: generative
+    # paths:
+    #   root: data/benchmarks/amber
     paths:
-      root: data/benchmarks/amber
+      image_dir: data/benchmarks/amber/images
+      resources_dir: data/benchmarks/amber/AMBER/data
     variants:
       generative:
         task: generative
@@ -50,12 +53,16 @@ benchmarks:
         prompt_style: open
         max_new_tokens: 128
         visual_null_profile: open_ended
+        paths:
+          query_file: data/benchmarks/amber/AMBER/data/query/query_generative.json
       discriminative:
         task: discriminative
         evaluation_type: d
         prompt_style: yes_no
         max_new_tokens: 5
         visual_null_profile: binary
+        paths:
+          query_file: data/benchmarks/amber/AMBER/data/query/query_discriminative.json
 
   pope:
     module: pope
