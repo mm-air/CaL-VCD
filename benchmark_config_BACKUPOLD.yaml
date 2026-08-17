@@ -1,7 +1,6 @@
 version: 1
 
-# Relative paths are resolved relative to this YAML file.
-# Absolute paths, ~, and environment variables are also supported.
+# All benchmark paths below are absolute and match the current project layout.
 
 prompts:
   open: |-
@@ -41,11 +40,9 @@ benchmarks:
   amber:
     module: amber
     default_variant: generative
-    # paths:
-    #   root: data/benchmarks/amber
     paths:
-      image_dir: data/benchmarks/amber/images
-      resources_dir: data/benchmarks/amber/AMBER/data
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/amber/images
+      resources_dir: /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data
     variants:
       generative:
         task: generative
@@ -54,7 +51,8 @@ benchmarks:
         max_new_tokens: 128
         visual_null_profile: open_ended
         paths:
-          query_file: data/benchmarks/amber/AMBER/data/query/query_generative.json
+          query_file: /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data/query/query_generative.json
+
       discriminative:
         task: discriminative
         evaluation_type: d
@@ -62,17 +60,20 @@ benchmarks:
         max_new_tokens: 5
         visual_null_profile: binary
         paths:
-          query_file: data/benchmarks/amber/AMBER/data/query/query_discriminative.json
+          query_file: /home/u6lq/robert.u6lq/projects/halluc/amber/AMBER/data/query/query_discriminative.json
 
   pope:
     module: pope
     prompt_style: yes_no
     max_new_tokens: 5
     visual_null_profile: binary
-    splits: [random, popular, adversarial]
+    splits:
+      - random
+      - popular
+      - adversarial
     paths:
-      annotations_dir: data/benchmarks/pope/annotations
-      image_dir: data/benchmarks/coco/2014/val2014
+      annotations_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/pope/coco
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/val2014
 
   mme:
     module: mme
@@ -80,7 +81,7 @@ benchmarks:
     max_new_tokens: 5
     visual_null_profile: binary
     paths:
-      root: data/benchmarks/mme/MME_Benchmark_release_version
+      root: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mme/MME_Benchmark_release_version
 
   chair:
     module: chair
@@ -90,10 +91,10 @@ benchmarks:
     visual_null_profile: open_ended
     use_train: false
     paths:
-      image_dir: data/benchmarks/coco/2014/val2014
-      annotation_file: data/benchmarks/chair/splits/coco_val_20_seed42.json
-      coco_annotation_dir: data/benchmarks/coco/2014/annotations
-      synonyms_file: data/benchmarks/chair/synonyms.txt
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/val2014
+      annotation_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/annotations/captions_val2014.json
+      coco_annotation_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco/annotations
+      synonyms_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/evaluators/chair_official/data/synonyms.txt
 
   mmhal:
     module: mmhal
@@ -101,7 +102,7 @@ benchmarks:
     max_new_tokens: 128
     visual_null_profile: open_ended
     paths:
-      annotation_file: data/benchmarks/mmhal/mmhal-bench_with_image.jsonl
+      annotation_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mmhal-bench/mmhal-bench_with_image.jsonl
 
   mmstar:
     module: mmstar
@@ -109,8 +110,8 @@ benchmarks:
     max_new_tokens: 32
     visual_null_profile: disabled
     paths:
-      annotation_file: data/benchmarks/mmstar/annotations/mmstar_val.jsonl
-      image_dir: data/benchmarks/mmstar/images
+      annotation_file: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mmstar/mmstar_val.jsonl
+      image_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/mmstar/images
 
   aokvqa:
     module: aokvqa
@@ -120,6 +121,6 @@ benchmarks:
     split: val
     version: v1p0
     paths:
-      annotations_dir: data/benchmarks/aokvqa/annotations
+      annotations_dir: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/aokvqa
       annotation_file: null
-      coco_root: data/benchmarks/coco/2017
+      coco_root: /home/u6lq/robert.u6lq/projects/halluc/data/benchmarks/coco
