@@ -11,8 +11,8 @@ from typing import Any, Dict, List
 
 from PIL import Image
 
-from benchmarks import load_benchmark_module
-from benchmarks.common import (
+from benchmark_modules import load_benchmark_module
+from benchmark_modules.common import (
     append_jsonl,
     compact_text,
     csv_list,
