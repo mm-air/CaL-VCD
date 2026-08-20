@@ -255,8 +255,6 @@ python evaluation.py \
   --run_eval
 ```
 
-See [Known issues](#known-issues) before using this adapter.
-
 ### Small smoke test
 
 Before running a full benchmark, a single-item test can be useful using ``--max_items 1`` to test it works:
