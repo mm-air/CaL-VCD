@@ -11,9 +11,6 @@ Vision-language models can produce responses that are fluent and plausible but i
 
 At each decoding step, CaL-VCD measures candidate-level hesitation from probability variation across selected decoder layers and applies localized calibration only to hesitant candidates. For each selected candidate, it derives a candidate-conditioned visual mask, constructs a localized counterfactual image, and uses the resulting logit change to estimate localized visual sensitivity. An independent visual-null branch further suppresses high-confidence candidates whose probabilities persist under a uniform-gray visual-null input. 
 
-This method was developed for AAAI 2026 submission
-
-
 
 ## Method overview
 
