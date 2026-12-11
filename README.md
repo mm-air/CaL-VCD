@@ -291,13 +291,14 @@ This project builds upon and is inspired by prior research on training-free hall
 
 ## Citation
 
-**TODO:** Maybe Add the paper citation once available???????
-
 ```bibtex
-@article{calvcd,
-  title   = {CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation},
-  author  = {TODO},
-  journal = {TODO},
-  year    = {TODO}
+@misc{chandler2026calvcdcandidateawarelocalizedvisual,
+      title={CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation}, 
+      author={Robert Chandler and Luoxiao Yang and Xueli Chen and Moi Hoon Yap and Xinqi Fan},
+      year={2026},
+      eprint={2612.16828},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.16828}, 
 }
 ```
