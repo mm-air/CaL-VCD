@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation. AAAI 2027.">
+  <title>CaL-VCD | AAAI 2027</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="publication">
+  <h1>CaL-VCD: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation</h1>
+  <p class="venue">AAAI 2027</p>
+  <p class="authors"><span>Robert Chandler<sup>1</sup>,</span> <span>Luoxiao Yang<sup>2</sup>,</span> <span>Xueli Chen<sup>3</sup>,</span> <span>Moi Hoon Yap<sup>1</sup>,</span> <span>Xinqi Fan<sup>1</sup></span></p>
+  <div class="affiliations">
+    <div><sup>1</sup> School of Computing and Mathematics, Manchester Metropolitan University, Manchester, UK</div>
+    <div><sup>2</sup> School of Automation and Information Engineering. Xi’an University of Technology, China</div>
+    <div><sup>3</sup> School of Science and Technology, Hong Kong Metropolitan University, Hong Kong, China</div>
+  </div>
+  <div class="links" aria-label="Publication resources">
+    <!-- <a class="resource" data-resource="paper", href="PAPER_URL">Paper</a> -->
+    <a class="resource" href="https://arxiv.org/abs/2612.16828">arXiv</a>
+    <a class="resource" href="https://github.com/mm-air/CaL-VCD">Code</a>
+  </div>
+</header>
+<main>
+  <section id="abstract" class="text-section"><h2>Abstract</h2><p>Large vision-language models (LVLMs) can generate fluent responses containing objects, attributes, or relations unsupported by the input image. Existing visual contrastive decoding methods typically apply a single perturbed visual input to the entire next-token distribution, overlooking that competing candidates may rely on different image regions. This creates a granularity mismatch: candidates supported by distinct visual evidence receive the same distribution-wide correction. We introduce candidate-aware localized visual contrastive decoding (CaL-VCD), a training-free, model-agnostic, candidate-aware decoding method for hallucination mitigation. At each decoding step, CaL-VCD measures candidate-level hesitation from probability variation across selected decoder layers and applies localized calibration only to hesitant candidates. For each selected candidate, it derives a candidate-conditioned visual mask, constructs a localized counterfactual image, and uses the resulting logit change to estimate localized visual sensitivity. An independent visual-null branch further suppresses high-confidence candidates whose probabilities persist under a uniform-gray visual-null input. The two selective adjustments are combined with the original logits while leaving the LVLM parameters unchanged. Across multiple LVLM backbones on CHAIR, POPE, AMBER, MME, and MMHal-Bench, CaL-VCD improves hallucination mitigation over training-free baselines while preserving response quality.</p></section>
+  <section id="comparison"><h2>Comparison with Previous Works</h2><figure class="comparison"><a href="assets/figures/motivation.png" target="_blank" rel="noopener"><img src="assets/figures/motivation.png" alt="Comparison of global-level, step-level and candidate-level perturbation."></a><figcaption>High-level comparison between global-level perturbation, step-level localization, and CaL-VCD. Unlike prior perturbation strategies that use a single counterfactual view, CaL-VCD constructs candidate-level localized counterfactuals and evaluates each candidate separately. This helps favor the visually supported candidate “Dog” over “Person”. Bar plots are illustrative and ordered by the candidate list.</figcaption></figure></section>
+  <section id="method"><h2>Methodology</h2><figure class="framework"><a href="assets/figures/framework.png" target="_blank" rel="noopener"><img src="assets/figures/framework.png" alt="Overview of CaL-VCD: candidate selection, two independent calibration branches and final selection."></a><figcaption>Overview of CaL-VCD at decoding step <i>t</i>. <b>I.</b> The frozen LVLM produces the top-<i>K</i> candidate set <i>C</i><sub>t</sub>. <b>IIa.</b> Candidate-level hesitation selects high hesitant candidates “guitar” and “violin” for localized counterfactual calibration, producing candidate-specific localized contrastive effects Δ<sub>t,c</sub>. <b>IIb.</b> In parallel, the candidate “viola” exhibits a high retention with a visual-null input and satisfies all the visual-null gate criteria, activating <i>g</i><sup>null</sup><sub>t,c</sub> and receiving a penalty. <b>III.</b> The original logits, localized contrastive effects, and visual-null penalty, are combined into final scores <i>s</i><sub>t</sub>, selecting the visually supported next token <i>y</i><sub>t</sub> = “violin.”</figcaption></figure></section>
+  <section id="results"><h2>Experimental Results</h2>
+  <div class="benchmark"><h3>POPE</h3><figure class="wide-table"><a href="assets/tables/pope.png" target="_blank" rel="noopener"><img src="assets/tables/pope.png" alt="POPE results table from the paper. Click to view the full-resolution table."></a><figcaption>Results on the POPE benchmark. Accuracy and F1 are reported for the Random (Rand.), Popular (Pop.), and Adversarial (Adv.) splits. Best values are bolded; second-best are underlined.</figcaption></figure></div>
+<div class="benchmark"><h3>CHAIR</h3><figure class="small-table"><a href="assets/tables/chair.png" target="_blank" rel="noopener"><img src="assets/tables/chair.png" alt="CHAIR results table from the paper. Click to view the full-resolution table."></a><figcaption>Results on CHAIR for long-form generation using the 500-image MS-COCO subset (Lin et al. 2014). C<sub>s</sub> and C<sub>i</sub> denote sentence- and instance-level hallucination rates.</figcaption></figure></div>
+<div class="benchmark"><h3>AMBER</h3><figure class="wide-table"><a href="assets/tables/amber.png" target="_blank" rel="noopener"><img src="assets/tables/amber.png" alt="AMBER results table from the paper. Click to view the full-resolution table."></a><figcaption>Results on AMBER across three LVLM backbones. Generative benchmark metrics are instance-level CHAIR (C<sub>i</sub>), coverage (Cov.), hallucination rate (Hal.), and cognition error (Cog.); discriminative benchmark metrics are accuracy and F1. Score denotes the overall AMBER score.</figcaption></figure></div>
+<div class="benchmark"><h3>MME</h3><figure class="small-table"><a href="assets/tables/mme.png" target="_blank" rel="noopener"><img src="assets/tables/mme.png" alt="MME results table from the paper. Click to view the full-resolution table."></a><figcaption>Results on the hallucination-related MME perception subsets using LLaVA-1.5-7B. We report object existence, counting, position, color, and their total score.</figcaption></figure></div>
+<div class="benchmark"><h3>MMHal-Bench</h3><figure class="small-table"><a href="assets/tables/mmhal.png" target="_blank" rel="noopener"><img src="assets/tables/mmhal.png" alt="MMHal-Bench results table from the paper. Click to view the full-resolution table."></a><figcaption>Results on MMHal-Bench. Score measures response quality, while HalRate (Hal.) denotes the hallucination rate. Metrics are computed using GPT-5.4-mini as the LLM judge.</figcaption></figure></div>
+  </section>
+  <section id="qualitative"><h2>Qualitative Results</h2><figure class="qualitative"><a href="assets/figures/generation-examples.png" target="_blank" rel="noopener"><img src="assets/figures/generation-examples.png" alt="Two detailed-description examples comparing Greedy, VCD and CaL-VCD."></a><figcaption>Qualitative comparisons between Greedy, VCD, and CaL-VCD under the same detailed-description prompt. Unsupported content is highlighted in red. In Example 1, greedy decoding and VCD introduce unsupported objects and background details, whereas CaL-VCD preserves the visually grounded description. In Example 2, CaL-VCD avoids unsupported scene elements and spatial details produced by the baselines.</figcaption></figure></section>
+  <section id="citation" class="text-section"><h2>BibTeX</h2><pre id="bibtex">@inproceedings{chandler2027calvcd,
+  title = {{CaL-VCD}: Candidate-Aware Localized Visual Contrastive Decoding for Hallucination Mitigation},
+  author = {Chandler, Robert and Yang, Luoxiao and Chen, Xueli and Yap, Moi Hoon and Fan, Xinqi},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027}
+}</pre></section>
+  <section id="acknowledgments" class="text-section"><h2>Acknowledgments</h2><p>The authors acknowledge the use of resources provided by the Isambard-AI National AI Research Resource (AIRR). Isambard-AI is operated by the University of Bristol and is funded by the UK Government’s Department for Science, Innovation and Technology (DSIT) via UK Research and Innovation; and the Science and Technology Facilities Council [ST/AIRR/I-A-I/1023].</p></section>
+</main>
+</body>
+</html>

@@ -14,7 +14,7 @@ At each decoding step, CaL-VCD measures candidate-level hesitation from probabil
 
 ## Method overview
 
-![CaL-VCD Method Overview Diagram](images/diagram_cal_vcd.png)
+![CaL-VCD Method Overview Diagram](docs/assets/figures/framework.png)
 
 CaL-VCD operates during autoregressive decoding. The current implementation can be summarized in three main stages (see paper for more information):
 
